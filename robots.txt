@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fares-5g.github.io/EL_H_KING_gaming/sitemap.xml
