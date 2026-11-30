@@ -1,16 +1,24 @@
 # EL H KING GAMING
 
-واجهة موقع ألعاب متجاوبة لعرض مقاطع YouTube وTikTok وFacebook وInstagram.
+موقع رسمي متجاوب لقناة EL H KING GAMING، بهوية Gaming داكنة بالأسود والأحمر، وخطوط Cairo وTeko وOxanium.
 
-## الإعداد
-1. ارفع المستودع على GitHub Pages أو Cloudflare Pages.
-2. ضع رابط مشروع Supabase ومفتاح anon في `config.js`.
-3. نفّذ `supabase/schema.sql` في SQL Editor.
-4. أضف روابط الفيديوهات من لوحة الإدارة؛ المنشورات المنشورة تظهر تلقائياً هنا.
-
-## الملفات
+## الصفحات
 - `index.html` الصفحة الرئيسية.
-- `assets/css/style.css` التصميم المتجاوب.
-- `assets/js/app.js` عرض الفيديوهات والبحث.
-- `config.js` إعدادات الاتصال.
-- `supabase/schema.sql` قاعدة البيانات والصلاحيات.
+- `pages/videos.html` مكتبة الفيديوهات مع بحث وفلاتر للمنصات.
+- `pages/games.html` صفحة عالم الألعاب.
+- `pages/gallery.html` معرض الرسومات.
+- `pages/about.html` نبذة عن القناة.
+- `pages/contact.html` صفحة التواصل.
+
+## الأصول
+- `assets/css/style.css` التصميم العام والمتجاوب.
+- `assets/js/app.js` القائمة، الوضع الليلي/الفاتح، وتحميل الفيديوهات.
+- `assets/images/` رسومات SVG أصلية محفوظة داخل المستودع وتُحمّل محلياً مع الموقع.
+
+## إعداد الفيديوهات
+1. ضع رابط مشروع Supabase ومفتاح anon في `config.js`.
+2. نفّذ `supabase/schema.sql` في SQL Editor.
+3. أضف الفيديوهات من لوحة الإدارة؛ الفيديوهات المنشورة تظهر في صفحة الفيديوهات.
+
+## ملاحظة
+أضف روابط حسابات القناة الرسمية وبريد التواصل قبل تفعيلها في صفحة التواصل.
