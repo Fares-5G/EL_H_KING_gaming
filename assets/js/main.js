@@ -27,7 +27,7 @@
   $$("[data-config-text]").forEach(el => { const value = cfg[el.dataset.configText]; if (value) el.textContent = value; });
   const statMap = { subscribers: cfg.stats?.subscribers, videos: cfg.stats?.videos, views: cfg.stats?.views };
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  $("[data-stat]").forEach(el => {
+  $$("[data-stat]").forEach(el => {
     const value = statMap[el.dataset.stat];
     if (value == null || value === "") { el.textContent = "—"; return; }
     const target = Number(value);
@@ -42,7 +42,7 @@
     requestAnimationFrame(tick);
   });
   function updateGameCounts() {
-    $("[data-game-count]").forEach(el => {
+    $$("[data-game-count]").forEach(el => {
     const count = videos.filter(video => video.game === el.dataset.gameCount && validId(video.id) && !video.placeholder).length;
       el.textContent = count.toLocaleString("en-US") + " فيديو منشور";
     });
