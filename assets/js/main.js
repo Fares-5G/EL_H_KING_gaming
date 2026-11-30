@@ -72,7 +72,7 @@
     if (!modal?.classList.contains("is-open")) return;
     if (event.key === "Escape") closeVideo();
     if (event.key === "Tab") {
-      const focusable = $('button:not([disabled]), iframe, a[href], [tabindex]:not([tabindex="-1"])', modal);
+      const focusable = $$('button:not([disabled]), iframe, a[href], [tabindex]:not([tabindex="-1"])', modal);
       if (!focusable.length) return;
       const first = focusable[0], last = focusable[focusable.length - 1];
       if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
