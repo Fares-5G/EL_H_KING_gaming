@@ -10,7 +10,6 @@
   const gameNames = { pubg: "PUBG MOBILE", skull: "SKULL WARS", minecraft: "MINECRAFT", other: "EL H KING" };
   const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
   const validId = id => /^[a-zA-Z0-9_-]{11}$/.test(String(id || ""));
-  const realVideos = videos.filter(video => validId(video.id) && !video.placeholder);
   const navItems = [["home","الرئيسية","#home"],["videos","الفيديوهات","#videos"],["games","الألعاب","#games"],["about","عن الملك","#about"],["community","تواصل","#community"]];
   const homeHref = anchor => page === "home" ? anchor : root + "index.html" + anchor;
   const header = $("[data-header]");
@@ -26,7 +25,7 @@
   }
   $$("[data-channel-link]").forEach(link => link.href = channel);
   $$("[data-config-text]").forEach(el => { const value = cfg[el.dataset.configText]; if (value) el.textContent = value; });
-  const statMap = { subscribers: cfg.stats?.subscribers, videos: cfg.stats?.videos ?? (realVideos.length || null), views: cfg.stats?.views };
+  const statMap = { subscribers: cfg.stats?.subscribers, videos: cfg.stats?.videos, views: cfg.stats?.views };
   $$("[data-stat]").forEach(el => { const value = statMap[el.dataset.stat]; el.textContent = value == null || value === "" ? "—" : Number.isFinite(Number(value)) ? Number(value).toLocaleString("en-US") : value; });
 
   const menuButton = $("#menuToggle"), nav = $("#mainNav");
