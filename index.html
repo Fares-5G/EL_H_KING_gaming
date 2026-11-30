@@ -26,7 +26,19 @@
 <body data-page="home" data-root="">
   <a class="skip-link" href="#main">تخطي إلى المحتوى</a>
   <div class="cursor-glow" aria-hidden="true"></div>
-  <header class="site-header" data-header></header>
+  <header class="site-header" data-header>
+    <div class="nav-inner">
+      <a class="brand" href="index.html" aria-label="EL H KING GAMING - الرئيسية">
+        <span class="brand-logo"><img src="assets/img/Logo.jpeg" alt="" width="46" height="46"></span>
+        <span class="brand-word">EL H KING<small>GAMING KINGDOM</small></span>
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="القائمة الرئيسية">
+        <a href="#home">الرئيسية</a><a href="#videos">الفيديوهات</a><a href="#games">الألعاب</a><a href="#about">عن الملك</a><a href="#community">تواصل</a>
+      </nav>
+      <a class="button button-primary nav-cta" href="https://www.youtube.com/@ELH-w4x" target="_blank" rel="noopener noreferrer">اشترك في القناة ↗</a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mainNav">☰</button>
+    </div>
+  </header>
   <main id="main">
     <section class="hero" id="home">
       <div class="hero-orb hero-orb-one"></div><div class="hero-orb hero-orb-two"></div>
@@ -78,7 +90,11 @@
         <button class="filter-chip" type="button" data-filter="skull" aria-pressed="false">Skull Wars</button>
         <button class="filter-chip" type="button" data-filter="minecraft" aria-pressed="false">Minecraft</button>
       </div><span class="results-count" id="videoResults" aria-live="polite"></span></div>
-      <div class="video-grid" id="videoGrid"></div>
+      <div class="video-grid" id="videoGrid">
+        <article class="video-card"><div class="video-thumb"><img src="https://i.ytimg.com/vi/jxZMQUNQn4A/hqdefault.jpg" alt="فيديو من قناة EL H KING GAMING" width="640" height="360" loading="lazy"></div><div class="video-card-copy"><span class="video-game">EL H KING</span><h3>فيديو من قناة الملك</h3><p>شاهد محتوى وتحديات EL H KING GAMING على يوتيوب.</p><div class="video-meta"><span>قناة يوتيوب</span><span>فيديو</span></div></div></article>
+        <article class="video-card"><div class="video-thumb"><div class="video-placeholder"><b>PUBG MOBILE</b><span>تابع القناة لأحدث التحديات</span></div></div><div class="video-card-copy"><span class="video-game">PUBG MOBILE</span><h3>تحديات ومواجهات</h3><p>محتوى ببجي ورومات مع المتابعين.</p><div class="video-meta"><span>محتوى القناة</span><span>قريباً</span></div></div></article>
+        <article class="video-card"><div class="video-thumb"><div class="video-placeholder"><b>SKULL WARS</b><span>تابع القناة لأحدث الفيديوهات</span></div></div><div class="video-card-copy"><span class="video-game">SKULL WARS</span><h3>مغامرات ومنافسات</h3><p>مواقف ومنافسات من عالم الألعاب.</p><div class="video-meta"><span>محتوى القناة</span><span>قريباً</span></div></div></article>
+      </div>
       <div class="center-action"><button class="button button-outline" id="loadMore" type="button">عرض المزيد <span>＋</span></button></div>
     </section>
 
@@ -110,7 +126,16 @@
       <div class="faq-list reveal"><details><summary>إيه الألعاب الموجودة على القناة؟</summary><p>PUBG MOBILE وSKULL WARS وMINECRAFT، وممكن ألعاب تانية تظهر في المحتوى مستقبلاً.</p></details><details><summary>إزاي أتابع أحدث فيديو؟</summary><p>من قسم الفيديوهات هنا، أو من قناة EL H KING GAMING على يوتيوب.</p></details><details><summary>هل فيه رومات وتحديات مع المتابعين؟</summary><p>القناة بتقدم محتوى تحديات ورومات. تابع القناة لمعرفة أي تفاصيل أو مواعيد يتم الإعلان عنها.</p></details></div>
     </section>
   </main>
-  <footer class="site-footer" data-footer></footer>
+  <footer class="site-footer" data-footer>
+    <div class="container">
+      <div class="footer-inner">
+        <a class="brand" href="index.html"><span class="brand-logo"><img src="assets/img/Logo.jpeg" alt="" width="46" height="46" loading="lazy"></span><span class="brand-word">EL H KING<small>WELCOME TO THE KINGDOM</small></span></a>
+        <nav class="footer-links" aria-label="روابط تذييل الصفحة"><a href="#home">الرئيسية</a><a href="#videos">الفيديوهات</a><a href="#games">الألعاب</a><a href="#about">عن الملك</a><a href="#community">تواصل</a></nav>
+        <div class="footer-social"><a href="https://www.youtube.com/@ELH-w4x" target="_blank" rel="noopener noreferrer" aria-label="YouTube">YT</a></div>
+      </div>
+      <div class="copyright"><span>© 2026 Hisham Omer — EL H KING GAMING</span><span>أهلا بيك في مملكة الملك</span></div>
+    </div>
+  </footer>
   <div class="video-modal" id="videoModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="مشغل فيديو يوتيوب"><div class="modal-backdrop" data-modal-close></div><div class="modal-dialog"><button class="modal-close" type="button" data-modal-close aria-label="إغلاق الفيديو">×</button><div class="modal-player" id="modalPlayer"></div></div></div>
   <button class="back-to-top" id="backToTop" type="button" aria-label="العودة إلى أعلى الصفحة">↑</button>
   <script src="data/config.js"></script><script src="data/videos.js"></script><script src="assets/js/main.js" defer></script>
