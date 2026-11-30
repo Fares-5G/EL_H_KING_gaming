@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><clipPath id="c"><circle cx="32" cy="32" r="28"/></clipPath></defs><rect width="64" height="64" rx="16" fill="#08080c"/><image href="https://fares-5g.github.io/EL_H_KING_gaming/assets/img/Logo.jpeg" x="4" y="4" width="56" height="56" preserveAspectRatio="xMidYMid slice" clip-path="url(#c)"/><circle cx="32" cy="32" r="29" fill="none" stroke="#ff1e3c" stroke-width="4"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="15" fill="#e50920"/>
+  <path d="M15 13h10v14h14V13h10v38H39V36H25v15H15z" fill="#fff"/>
+  <path d="M9 8h46" stroke="#fff" stroke-width="2" opacity=".35"/>
+</svg>
