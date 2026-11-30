@@ -36,7 +36,6 @@
   document.addEventListener("keydown", event => { if (event.key === "Escape") closeMenu(); });
   window.addEventListener("resize", () => { if (innerWidth > 768) closeMenu(); });
 
-  const grid = $("#videoGrid");
   let activeFilter = new URLSearchParams(location.search).get("game") || "all";
   let visibleLimit = 6;
   function videoCard(video) {
@@ -45,6 +44,7 @@
     return '<article class="video-card reveal" data-game="' + esc(video.game || "other") + '">' + (placeholder ? '<div class="video-thumb">' + thumb + '</div>' : '<button class="video-thumb video-trigger" type="button" data-video-id="' + esc(video.id) + '" aria-label="تشغيل ' + esc(video.title) + '">' + thumb + '<span class="video-play">▶</span></button>') + '<div class="video-card-copy"><span class="video-game">' + esc(gameNames[video.game] || gameNames.other) + '</span><h3>' + esc(video.title) + '</h3><p>' + esc(video.description || (placeholder ? "مساحة جاهزة لإضافة فيديو جديد." : "من فيديوهات المملكة.")) + '</p><div class="video-meta"><span>' + esc(video.date || (placeholder ? "بانتظار الإضافة" : "YouTube")) + '</span><span>' + esc(video.duration || "") + '</span></div></div></article>';
   }
   function applyFilters() {
+    const grid = $("#videoGrid");
     if (!grid) return;
     const filtered = videos.filter(video => activeFilter === "all" || video.game === activeFilter);
     const visible = filtered.slice(0, visibleLimit);
@@ -71,7 +71,13 @@
   document.addEventListener("keydown", event => {
     if (!modal?.classList.contains("is-open")) return;
     if (event.key === "Escape") closeVideo();
-    if (event.key === "Tab") { const close = $(".modal-close",modal); if (event.shiftKey && document.activeElement === close) { event.preventDefault(); close.focus(); } }
+    if (event.key === "Tab") {
+      const focusable = $("button:not([disabled]), iframe, a[href], [tabindex]:not([tabindex="-1"])", modal);
+      if (!focusable.length) return;
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
   });
 
   $$("[data-game-link]").forEach(link => link.addEventListener("click", event => {
