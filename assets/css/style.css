@@ -24,3 +24,5 @@ body[data-theme="light"]{color-scheme:light;--bg:#F6F6F9;--surface:#fff;--raised
 @media(max-width:390px){.brand-name small{font-size:7px}.hero-cta .btn{width:100%}.games-grid{grid-template-columns:1fr 1fr}.game-card h3{font-size:16px}.gallery-grid{columns:1}.bento{grid-template-columns:1fr}.bento-card:first-child{grid-column:auto}}
 @media(hover:none),(pointer:coarse){.cursor-spotlight{display:none}.game-card p{max-height:100px}.tilt{transform:none!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}[data-reveal]{opacity:1;transform:none;filter:none}}
+
+@media(max-width:760px){.menu-btn{display:none!important}.main-nav{display:none!important}}
