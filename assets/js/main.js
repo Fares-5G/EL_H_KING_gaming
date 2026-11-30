@@ -26,7 +26,25 @@
   $$("[data-channel-link]").forEach(link => link.href = channel);
   $$("[data-config-text]").forEach(el => { const value = cfg[el.dataset.configText]; if (value) el.textContent = value; });
   const statMap = { subscribers: cfg.stats?.subscribers, videos: cfg.stats?.videos, views: cfg.stats?.views };
-  $$("[data-stat]").forEach(el => { const value = statMap[el.dataset.stat]; el.textContent = value == null || value === "" ? "—" : Number.isFinite(Number(value)) ? Number(value).toLocaleString("en-US") : value; });
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  $("[data-stat]").forEach(el => {
+    const value = statMap[el.dataset.stat];
+    if (value == null || value === "") { el.textContent = "—"; return; }
+    const target = Number(value);
+    if (!Number.isFinite(target) || reducedMotion) { el.textContent = Number.isFinite(target) ? target.toLocaleString("en-US") : value; return; }
+    const start = performance.now(), duration = 1100;
+    const tick = now => {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(target * eased).toLocaleString("en-US");
+      if (progress < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+  $("[data-game-count]").forEach(el => {
+    const count = videos.filter(video => video.game === el.dataset.gameCount && validId(video.id) && !video.placeholder).length;
+    el.textContent = count.toLocaleString("en-US") + " فيديو منشور";
+  });
 
   const menuButton = $("#menuToggle"), nav = $("#mainNav");
   const closeMenu = () => { nav?.classList.remove("is-open"); menuButton?.setAttribute("aria-expanded","false"); menuButton?.setAttribute("aria-label","فتح القائمة"); };
@@ -109,7 +127,7 @@
     if (main && !main.querySelector(".page-hero")) {
       let bodyContent = "";
       if (page === "videos" || page === "gallery") bodyContent = '<section class="page-content"><div class="video-toolbar"><div class="filter-list" id="videoFilters"><button class="filter-chip is-active" data-filter="all" aria-pressed="true">الكل</button><button class="filter-chip" data-filter="pubg" aria-pressed="false">PUBG</button><button class="filter-chip" data-filter="skull" aria-pressed="false">Skull Wars</button><button class="filter-chip" data-filter="minecraft" aria-pressed="false">Minecraft</button></div><span class="results-count" id="videoResults"></span></div><div class="page-grid" id="videoGrid"></div><div class="center-action"><button class="button button-outline" id="loadMore">عرض المزيد ＋</button></div></section>';
-      else if (page === "games") bodyContent = '<section class="page-content"><div class="game-grid"><article class="game-card"><div class="game-art art-pubg"><span class="art-sun"></span><span class="art-word">BATTLE</span></div><div class="game-card-copy"><h3>PUBG MOBILE</h3><p>تحديات ورومات ومواجهات.</p><a class="game-link" href="videos.html?game=pubg">شاهد الفيديوهات ↗</a></div></article><article class="game-card"><div class="game-art art-skull"><span class="skull-symbol">✕</span><span class="art-word">SURVIVE</span></div><div class="game-card-copy"><h3>SKULL WARS</h3><p>منافسات ومواقف غير متوقعة.</p><a class="game-link" href="videos.html?game=skull">شاهد الفيديوهات ↗</a></div></article><article class="game-card"><div class="game-art art-minecraft"><span class="pixel-block block-one"></span><span class="art-word">BUILD</span></div><div class="game-card-copy"><h3>MINECRAFT</h3><p>عوالم وبناء ومغامرات.</p><a class="game-link" href="videos.html?game=minecraft">شاهد الفيديوهات ↗</a></div></article></div></section>';
+      else if (page === "games") bodyContent = '<section class="page-content"><div class="game-grid"><article class="game-card"><div class="game-art art-pubg"><span class="art-sun"></span><span class="art-word">BATTLE</span></div><div class="game-card-copy"><span class="game-count" data-game-count="pubg">0 فيديو منشور</span><h3>PUBG MOBILE</h3><p>تحديات ورومات ومواجهات.</p><a class="game-link" href="videos.html?game=pubg">شاهد الفيديوهات ↗</a></div></article><article class="game-card"><div class="game-art art-skull"><span class="skull-symbol">✕</span><span class="art-word">SURVIVE</span></div><div class="game-card-copy"><span class="game-count" data-game-count="skull">0 فيديو منشور</span><h3>SKULL WARS</h3><p>منافسات ومواقف غير متوقعة.</p><a class="game-link" href="videos.html?game=skull">شاهد الفيديوهات ↗</a></div></article><article class="game-card"><div class="game-art art-minecraft"><span class="pixel-block block-one"></span><span class="art-word">BUILD</span></div><div class="game-card-copy"><span class="game-count" data-game-count="minecraft">0 فيديو منشور</span><h3>MINECRAFT</h3><p>عوالم وبناء ومغامرات.</p><a class="game-link" href="videos.html?game=minecraft">شاهد الفيديوهات ↗</a></div></article></div></section>';
       else if (page === "about") bodyContent = '<section class="page-content"><div class="about-layout"><div class="about-logo"><img src="../assets/img/Logo.jpeg" alt="شعار EL H KING GAMING" width="300" height="300"></div><div class="about-copy"><h2>هشام عمر <span class="gradient-text">Hisham Omer</span></h2><p>' + esc(cfg.about || "صانع محتوى ألعاب وتحديات ورومات ومغامرات.") + '</p><a class="button button-primary" href="' + esc(channel) + '" target="_blank" rel="noopener noreferrer">اشترك في القناة ↗</a></div></div></section>';
       else bodyContent = '<section class="page-content"><div class="social-panel"><a href="' + esc(channel) + '" target="_blank" rel="noopener noreferrer">YouTube ↗</a>' + Object.entries(cfg.social || {}).filter(([,url]) => /^https:\/\//i.test(url || "")).map(([name,url]) => '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(name) + ' ↗</a>').join("") + '</div></section>';
       main.innerHTML = '<section class="page-hero container"><span class="section-index">EL H KING GAMING / KINGDOM</span><h1>' + pageTitle + ' <span class="gradient-text">المملكة</span></h1><p>أهلا بيك في مملكة الملك هشام عمر. اكتشف المحتوى والألعاب من مكان واحد.</p></section><div class="container">' + bodyContent + '</div>';
