@@ -41,10 +41,13 @@
     };
     requestAnimationFrame(tick);
   });
-  $("[data-game-count]").forEach(el => {
+  function updateGameCounts() {
+    $("[data-game-count]").forEach(el => {
     const count = videos.filter(video => video.game === el.dataset.gameCount && validId(video.id) && !video.placeholder).length;
-    el.textContent = count.toLocaleString("en-US") + " فيديو منشور";
-  });
+      el.textContent = count.toLocaleString("en-US") + " فيديو منشور";
+    });
+  }
+  updateGameCounts();
 
   const menuButton = $("#menuToggle"), nav = $("#mainNav");
   const closeMenu = () => { nav?.classList.remove("is-open"); menuButton?.setAttribute("aria-expanded","false"); menuButton?.setAttribute("aria-label","فتح القائمة"); };
@@ -71,9 +74,12 @@
     $$(".filter-chip").forEach(button => { const active = button.dataset.filter === activeFilter; button.classList.toggle("is-active",active); button.setAttribute("aria-pressed",String(active)); });
     revealNew();
   }
-  $("#videoFilters")?.addEventListener("click", event => { const button = event.target.closest("[data-filter]"); if (!button) return; activeFilter = button.dataset.filter; visibleLimit = 6; applyFilters(); });
-  $("#loadMore")?.addEventListener("click", () => { visibleLimit += 6; applyFilters(); });
-  if (grid) applyFilters();
+  document.addEventListener("click", event => {
+    const filterButton = event.target.closest("#videoFilters [data-filter]");
+    if (filterButton) { activeFilter = filterButton.dataset.filter; visibleLimit = 6; applyFilters(); return; }
+    if (event.target.closest("#loadMore")) { visibleLimit += 6; applyFilters(); }
+  });
+  if ($("#videoGrid")) applyFilters();
 
   const modal = $("#videoModal"), player = $("#modalPlayer");
   let previousFocus = null;
@@ -132,6 +138,7 @@
       else bodyContent = '<section class="page-content"><div class="social-panel"><a href="' + esc(channel) + '" target="_blank" rel="noopener noreferrer">YouTube ↗</a>' + Object.entries(cfg.social || {}).filter(([,url]) => /^https:\/\//i.test(url || "")).map(([name,url]) => '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(name) + ' ↗</a>').join("") + '</div></section>';
       main.innerHTML = '<section class="page-hero container"><span class="section-index">EL H KING GAMING / KINGDOM</span><h1>' + pageTitle + ' <span class="gradient-text">المملكة</span></h1><p>أهلا بيك في مملكة الملك هشام عمر. اكتشف المحتوى والألعاب من مكان واحد.</p></section><div class="container">' + bodyContent + '</div>';
       if (page === "videos" || page === "gallery") { const pageGrid = $("#videoGrid"); if (pageGrid) { pageGrid.classList.add("video-grid"); applyFilters(); } }
+      updateGameCounts();
       revealNew();
     }
   }
